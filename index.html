@@ -225,7 +225,7 @@
     // Renderer, Scene & Camera
     // -------------------------------------------------------------------------
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 650);
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1200);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -238,7 +238,7 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.maxDistance = 140;
+    controls.maxDistance = 280;
     controls.minDistance = 0.5;
     controls.maxPolarAngle = Math.PI * 0.88;
 
@@ -283,19 +283,19 @@
 
     const TIME_PRESETS = {
       day: {
-        bg: 0xc8dff5, fog: 0xc8dff5, fogDensity: 0.0042,
+        bg: 0xc8dff5, fog: 0xc8dff5, fogDensity: 0.0016,
         hemiSky: 0xdff0ff, hemiGnd: 0x4b5c43, hemiInt: 1.15,
         sunColor: 0xfff3dc, sunInt: 2.35, sunPos: [38, 56, 42],
         interiorMul: 0.85, nightSpotMul: 0.0, starOpacity: 0.0, exposure: 1.04
       },
       sunset: {
-        bg: 0xd97d54, fog: 0xc96f55, fogDensity: 0.0055,
+        bg: 0xd97d54, fog: 0xc96f55, fogDensity: 0.0022,
         hemiSky: 0xffb27a, hemiGnd: 0x3b2c35, hemiInt: 0.88,
         sunColor: 0xff8c42, sunInt: 2.15, sunPos: [-58, 17, 32],
         interiorMul: 1.6, nightSpotMul: 0.55, starOpacity: 0.18, exposure: 1.02
       },
       night: {
-        bg: 0x0b1526, fog: 0x0b1526, fogDensity: 0.0058,
+        bg: 0x0b1526, fog: 0x0b1526, fogDensity: 0.0026,
         hemiSky: 0x2a4570, hemiGnd: 0x0c131d, hemiInt: 0.52,
         sunColor: 0x8bb6ff, sunInt: 0.45, sunPos: [-32, 48, -36],
         interiorMul: 2.35, nightSpotMul: 1.85, starOpacity: 0.85, exposure: 1.10
@@ -342,8 +342,13 @@
           },
           {
             label: '4F 展望室', title: '天守最上階 360度展望フロア',
-            desc: '4面の連続格子窓から大洲盆地の山並みと肱川を一望する最上階。頭上には心柱の頂と美しい小屋組が広がります。',
+            desc: '4面の連続格子窓から大洲盆地の山並みと肱川、肱川橋・城下町を一望する最上階。頭上には心柱の頂と美しい小屋組が広がります。',
             pos: [1.7, 15.9, -1.6], target: [-1.5, 15.6, 1.5]
+          },
+          {
+            label: '周辺マップ', title: '大洲城周辺（肱川・城下町・橋）',
+            desc: 'Googleマップの地理に基づき、北西を蛇行する肱川・肱北河原・JR予讃線鉄橋、東の肱川橋とおおず赤煉瓦館・おはなはん通り・冨士山まで再現しています。',
+            pos: [-72, 72, 98], target: [48, -4, 20]
           }
         ]
       },
@@ -384,6 +389,11 @@
             label: '舟底天井', title: '不老庵 内部 ＆ 舟底天井',
             desc: '庵全体を川面に浮かぶ舟に見立てた曲面の「舟底天井」。月光が肱川の川面から天井へ反射する幻想的な空間を再現しています。',
             pos: [3.2, 1.75, 8.3], target: [6.4, 2.25, 11.8]
+          },
+          {
+            label: '周辺マップ', title: '臥龍淵・新冨士橋・大洲神社・如法寺',
+            desc: '大きく蛇行する肱川と広大な砂利河原、南東の新冨士橋、対岸・冨士山中腹の如法寺、西隣の大洲神社と城下町の町並みまで望めます。',
+            pos: [95, 68, 108], target: [0, -4, 8]
           }
         ]
       }
